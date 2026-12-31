@@ -1,0 +1,23 @@
+{
+  "name": "repodoc-ai",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Hemank-kumar",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "draft": "node src/index.js draft",
+    "sync": "node src/index.js sync",
+    "test": "node --test --test-isolation=none",
+    "analyze": "node src/index.js analyze",
+    "preview": "node src/index.js preview",
+    "publish": "node src/index.js publish"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@octokit/rest": "^22.0.1",
+    "dotenv": "^18.0.10"
+  }
+}

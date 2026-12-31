@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoDoc AI · Interactive project guide</title>
+<meta name="description" content="Walk through RepoDoc AI, test README checks locally and build commands for scans, Gemini drafts and GitHub updates.">
+<style>
+:root{--bg:#f6f8f5;--paper:#fff;--ink:#152e30;--muted:#516668;--line:#d7e2dd;--accent:#006d60;--soft:#dff4eb;--wash:#edf3ef;--amber:#914500;--gold:#fff1d7;--grid:#cfddd8;--shade:0 8px 30px #153a3008;--mono:Consolas,"SFMono-Regular",monospace;--sans:"Segoe UI",system-ui,sans-serif;color-scheme:light}
+[data-theme=dark]{--bg:#0e1e22;--paper:#152a2f;--ink:#e5f5f1;--muted:#a1bdbe;--line:#30484b;--accent:#70e5c3;--soft:#173f3b;--wash:#1e3539;--amber:#f9c076;--gold:#473524;--grid:#2b4548;--shade:none;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}button,input,textarea,select{font:inherit;color:inherit}a{color:var(--accent);text-underline-offset:4px}button,.button{cursor:pointer;color:inherit;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 16px;line-height:1.4;font-weight:600;font-size:14px;transition:background .18s,border-color .18s}button:hover,.button:hover{border-color:var(--accent);background:var(--soft)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #44b9a6;outline-offset:3px}.primary,.primary:hover{color:#fff;background:#006d60;border-color:#006d60}.primary:hover{background:#005246}.icon{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.wrap{width:min(1120px,91%);margin:auto}.flex,nav,.brand,.actions,.sectionhead,.stepper{display:flex;align-items:center;gap:12px}.spread,.sectionhead{justify-content:space-between}header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}header .wrap{height:72px}.brand{font-size:20px;letter-spacing:-.9px;font-weight:720;text-decoration:none;color:var(--ink);gap:10px}.brand b{color:var(--accent)}.mark{display:grid;place-items:center;background:#006d60;color:#c6fce1;border-radius:10px;width:34px;height:34px}.mark .icon{width:24px;height:24px}nav{gap:30px}nav a{font-size:14px;color:var(--muted);text-decoration:none;font-weight:550}nav a:hover,nav a.active{color:var(--accent)}.square{padding:9px}.skip{position:fixed;left:10px;top:-90px;background:var(--paper);padding:10px;z-index:10}.skip:focus{top:8px}
+.hero{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:25px;padding:40px 0 44px}.kicker,.eyebrow{font:600 12px/1.45 var(--mono);letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}.kicker:before{content:"";width:7px;height:7px;background:#269f84;box-shadow:0 0 0 4px var(--soft);border-radius:50%;margin-left:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(58px,7vw,96px);letter-spacing:-.055em;line-height:1.04;margin:14px 0 20px;font-weight:700}h1 em{font:italic 1.04em/1 Georgia,serif;color:var(--accent);letter-spacing:-.055em}.lead{font-size:clamp(17px,1.5vw,20px);max-width:510px;color:var(--muted);line-height:1.55;letter-spacing:-.2px}.actions{margin-top:27px;flex-wrap:wrap}.actions .button{padding:13px 19px}.art{width:100%;display:block;max-height:360px}.art text{font:12px var(--mono);letter-spacing:.5px}.art .wire{fill:none;stroke:#57a396;stroke-width:1.4}.art .spark{fill:#eba860}.art .traces{stroke:#4d9d8f;fill:none;stroke-width:1.2;opacity:.48}
+section:not(.hero){padding:30px 0 42px}.sectionhead{margin-bottom:22px;align-items:end;flex-wrap:wrap;gap:16px}h2{font-size:clamp(29px,3vw,39px);line-height:1.14;letter-spacing:-1.65px;font-weight:660;margin-top:7px}h3{font-size:21px;line-height:1.3;letter-spacing:-.7px}p{color:var(--muted)}.note,small{font-size:14px;color:var(--muted)}.tabs{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--wash)}.tabs button{padding:8px 15px;color:var(--muted);border:1px solid transparent;background:none;border-radius:8px}.tabs [aria-pressed=true]{background:var(--paper);color:var(--accent);border-color:var(--line);box-shadow:0 1px 3px #10271b0c}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shade);overflow:hidden}.canvas{background:radial-gradient(var(--grid) .9px,transparent 1px) center/16px 16px,var(--wash);padding:27px 32px 20px}.canvas .flex{flex-wrap:wrap}.canvas .note{font-size:13px}.tag{font:12px var(--mono);color:var(--accent);background:var(--soft);padding:6px 10px;display:inline-flex;align-items:center;gap:6px;border-radius:7px}.tag.alert,.warning{color:var(--amber);background:var(--gold)}.nodes{display:flex;align-items:center;margin:28px 0 27px;justify-content:center}.node{flex:1 1 0;min-width:0;max-width:166px;display:flex;flex-direction:column;gap:10px;padding:18px 5px 15px;border-radius:14px;border-color:var(--line);box-shadow:0 4px 9px #18372b08;position:relative}.node .icon{width:26px;height:26px;color:var(--accent)}.node[aria-pressed=true]{background:#006d60;border-color:#006d60;color:white;box-shadow:0 0 0 4px #3db89730,0 7px 14px #006d6017}.node[aria-pressed=true] .icon{color:#b8ffe0}.connector{flex:0 1 44px;height:1.5px;background:#82aba4;position:relative;margin:0 5px}.connector:after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;transform:rotate(45deg);border-top:1.5px solid #629d94;border-right:1.5px solid #629d94}.route{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.route button{padding:6px 10px;font:13px var(--mono);border-radius:7px}.route button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--soft)}.detail{padding:25px 32px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;border-top:1px solid var(--line)}.detail h3{margin:6px 0}.detail p{max-width:730px;font-size:15px}.stepper{gap:8px;align-self:center}.stepper span{font:13px var(--mono);color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}.pad{padding:28px}.pad h3{margin-bottom:10px}.pad p+p{margin-top:12px}.band{border-top:1px solid var(--line);margin-top:12px}.steps{list-style:none;margin:0;padding:0;counter-reset:item}.steps li{position:relative;padding:0 0 24px 48px;counter-increment:item}.steps li:last-child{padding-bottom:0}.steps li:before{content:counter(item,decimal-leading-zero);font:14px var(--mono);position:absolute;left:0;top:1px;background:var(--soft);color:var(--accent);width:34px;height:34px;display:grid;place-items:center;border-radius:11px}.steps strong{font-weight:650;font-size:17px}.steps p{font-size:15px;margin-top:4px}code,pre,textarea{font-family:var(--mono)}code{font-size:.91em;overflow-wrap:anywhere;color:var(--accent)}.terminal{background:#122d30;color:#d6fff1;border-radius:11px;padding:15px;display:flex;gap:14px;align-items:center;justify-content:space-between;margin:16px 0}.terminal code{color:inherit;white-space:pre-wrap;font-size:14px}.terminal button{background:#254547;color:#dbfff2;border-color:#406264;padding:7px}.terminal button:hover{background:#39625f}label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}input,select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:11px 12px;width:100%;min-width:0;font-size:15px}textarea{resize:vertical;font-size:14px;line-height:1.55;min-height:198px}.warning{padding:10px 13px;border-radius:9px}#effect{font-size:14px}.checklist{list-style:none;padding:0;margin:16px 0}.checklist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.checklist li span{font:13px var(--mono);color:var(--accent)}.checklist li .absent{color:var(--amber)}.mini{font-size:13px;padding:7px 11px}.lab{background:var(--wash);border-radius:19px;padding:28px;align-items:start}.lab label{margin-top:0}.lab .flex{flex-wrap:wrap}.status{color:var(--accent)}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tiles article{padding:23px}.tiles h3{margin:15px 0 8px}.tiles p,details p,details li{font-size:15px}.tiles a{display:inline-block;font:13px var(--mono);margin-top:14px}.tiles .icon{color:var(--accent);width:25px;height:25px}details{border-bottom:1px solid var(--line);padding:0 24px}details:last-child{border:none}summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;list-style:none;padding:19px 0;gap:16px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:22px var(--mono);color:var(--accent)}details[open] summary:after{content:"−"}details p,details ul{max-width:860px;margin:0 0 17px;color:var(--muted)}details ul{padding-left:22px}details li{margin-bottom:6px}footer{margin-top:24px;padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer .flex{flex-wrap:wrap}footer a{color:var(--accent)}#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:12px;background:var(--ink);color:var(--paper);font-size:14px;z-index:20}#notice:empty{display:none}
+@media(max-width:900px){nav{gap:16px}.hero{grid-template-columns:1.15fr 1fr;gap:8px}.canvas{padding:22px 16px}.connector{flex-basis:19px}.node{font-size:13px}.tiles{grid-template-columns:repeat(2,1fr)}.pad{padding:21px}.actions .button{padding:11px 13px}}
+@media(max-width:740px){html{scroll-padding-top:112px}header .wrap{height:auto;flex-wrap:wrap;gap:8px;padding:10px 0}nav{order:3;width:100%;justify-content:space-between;gap:6px}nav a{font-size:13px}.hero{grid-template-columns:1fr;padding:32px 0 5px}.art{max-height:225px}.lead{font-size:17px}h1{font-size:clamp(54px,14vw,76px)}.split,.detail{grid-template-columns:1fr}.detail,.lab{padding:20px}.stepper{justify-content:space-between}.tabs{width:100%;display:flex}.tabs button{padding:8px 4px;flex:1}.nodes{flex-direction:column;margin:16px 0}.node{flex-direction:row;justify-content:start;width:100%;max-width:none;gap:15px;padding:10px 15px;font-size:14px}.node .icon{width:20px;height:20px}.connector{flex:0 0 14px;background:#82aba4;width:1.5px}.connector:after{top:auto;bottom:2px;left:-3px;transform:rotate(135deg)}.sectionhead{align-items:start}.tiles{grid-template-columns:1fr}section:not(.hero){padding:24px 0 32px}.pad{padding:18px}.split>*{min-width:0}header .button{font-size:12px;padding:8px}.canvas .note{max-width:100%}.route button{font-size:12px}.terminal code{font-size:13px}.actions{gap:8px}.actions .button{font-size:13px}.hero .actions{margin-top:19px}footer .flex{align-items:start}}
+@media(max-width:400px){nav{gap:3px}nav a{font-size:12px}}@media(max-width:355px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 9px}html{scroll-padding-top:135px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{header,button,.actions,.art,.tabs,.stepper,footer,#notice{display:none!important}.wrap{width:100%}.hero,.split,.tiles{display:block}section,.card{break-inside:avoid}.card{box-shadow:none}body{background:white;color:black}.node{display:flex!important}.nodes{flex-direction:row}.connector{height:1px;flex:1}.detail{display:block}}
+</style>
+</head>
+<body>
+<a href="#workflow" class="skip">Skip to interactive workflows</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+<symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 7.5v9M18 8.5c0 7-12 2-12 8"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2Zm8 0v6h5M9 12h6m-6 4h5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="plan" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="2"/><rect x="2" y="16" width="7" height="6" rx="2"/><rect x="15" y="16" width="7" height="6" rx="2"/><path d="M12 8v4M5 16v-4h14v4"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Zm10-10 5 5M13 21h8"/></symbol>
+<symbol id="verify" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
+</defs></svg>
+<header><div class="wrap flex spread">
+<a class="brand" href="#top"><span class="mark"><svg class="icon"><use href="#layers"/></svg></span><span>RepoDoc <b>AI</b></span></a>
+<nav aria-label="Guide"><a href="#workflow">Workflows</a><a href="#setup">Quick start</a><a href="#lab">Try a scan</a><a href="#build">Architecture</a><a href="#reference">Reference</a></nav>
+<button class="square" id="theme" aria-label="Switch to dark theme"><svg class="icon"><use href="#moon"/></svg></button>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero" aria-labelledby="title">
+<div><div class="kicker">Interactive guide &nbsp; / &nbsp; v1.0.0</div>
+<h1 id="title">RepoDoc <em>AI</em></h1>
+<p class="lead">See how a Node.js CLI reads your GitHub projects, spots gaps in the docs and turns source code into reviewed README drafts with Gemini.</p>
+<div class="actions"><a class="button primary" href="#workflow">Explore the flow <svg class="icon"><use href="#arrow"/></svg></a><a class="button" href="#setup"><svg class="icon"><use href="#terminal"/></svg>Get started</a></div></div>
+
+<svg class="art" viewBox="0 0 500 350" role="img" aria-label="An illustrated stack of source files, a circuit layer and a README page connected to a Git branch">
+<defs>
+<linearGradient id="sheet" x2=".8" y2=".9"><stop stop-color="#fff"/><stop offset="1" stop-color="#e0f5ec"/></linearGradient>
+<linearGradient id="aqua" x2="1" y2="1"><stop stop-color="#d9ffe9"/><stop offset="1" stop-color="#40b89f"/></linearGradient>
+<linearGradient id="deep" x2=".7" y2="1"><stop stop-color="#216567"/><stop offset="1" stop-color="#12363e"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#a3eacf" stop-opacity=".55"/><stop offset="1" stop-color="#b0f0d4" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#66ad98" opacity=".45"/></pattern>
+<path id="plane" d="M-137-6-14-71Q0-78 14-71L137-6Q149 0 137 7L14 72Q0 79-14 72L-137 7Q-149 0-137-6Z"/>
+<path id="edge" d="M-143 0V12Q-143 16-137 19L-14 84Q0 91 14 84L137 19Q143 16 143 12V0Z"/>
+<filter id="blur" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<ellipse cx="249" cy="178" rx="252" ry="175" fill="url(#glow)"/>
+<path d="M12 64H488V300H12Z" fill="url(#dots)"/>
+<g class="traces"><path d="m19 160 211 114 234-120M22 213l194 104h64l198-105M29 132 227 26h45l192 100M35 257l100-53M383 286l-83-45" stroke-dasharray="3 5"/><path d="M58 106h64l30-16h53M284 64l49-26h62M64 282h59l41-22M336 250l52 28h56"/></g>
+<g transform="translate(249 235)">
+<use href="#plane" transform="translate(0 21) scale(1.06 1)" fill="#0a514b" opacity=".23" filter="url(#blur)"/>
+<use href="#edge" fill="#0d313a" stroke="#103b3f"/><use href="#plane" fill="url(#deep)" stroke="#286562" stroke-width="1.6"/>
+<use href="#plane" transform="scale(.88)" stroke="#5e9f97" fill="none"/>
+<path d="m-124 4 85 45M121 5 34 51" fill="none" stroke="#87d7bf" stroke-width="2" stroke-linecap="round"/>
+<g fill="#8ff5c7"><circle cx="-117" cy="23" r="2"/><circle cx="-108" cy="28" r="2"/><circle cx="-99" cy="33" r="2"/></g></g>
+<path d="M106 110v124M392 110v124M249 188v120" stroke="#318873" fill="none" stroke-dasharray="4 5" opacity=".75"/>
+<g transform="translate(249 173)"><use href="#edge" fill="#54baa6" stroke="#277e74"/><use href="#plane" fill="url(#aqua)" stroke="#238b7e" stroke-width="1.5"/>
+<use href="#plane" transform="scale(.9)" stroke="#e2ffeb" fill="none"/>
+<g stroke="#18786a" stroke-width="1.5" fill="none"><path d="M-110 2l51 27h26l44 23h18M-81 4l34 18h26l27 14h34l59-31M21 45h29l52-28"/><circle cx="29" cy="52" r="3"/><circle cx="102" cy="17" r="3"/><circle cx="-110" cy="2" r="3"/></g>
+<path d="m45 61 16-8m9-5 16-8m9-5 16-8" stroke="#d7ffed" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(249 107)"><use href="#edge" fill="#bfdfd5" stroke="#458f82"/><use href="#plane" fill="url(#sheet)" stroke="#448f82" stroke-width="1.6"/>
+<g transform="matrix(.94 .5 -.94 .5 -3 -57)">
+<rect x="0" y="0" width="31" height="31" rx="6" fill="#007866"/>
+<path d="M8 23V8l7.5 9L23 8v15" stroke="white" fill="none" stroke-width="3.2"/>
+<text x="39" y="19" fill="#144f49" style="font-weight:700;font-size:14px">README.md</text>
+<g fill="#96c3b5"><rect y="42" width="109" height="5" rx="2.5"/><rect y="54" width="87" height="5" rx="2.5"/><rect y="66" width="101" height="5" rx="2.5"/></g>
+<rect y="80" width="108" height="24" rx="5" fill="#d0eae0"/>
+<path d="m10 87 5 5-5 5m11-1h11" stroke="#208875" stroke-width="2" fill="none"/>
+<rect x="38" y="90" width="46" height="4" rx="2" fill="#7db6a6"/>
+</g></g>
+<g class="wire"><path d="M106 173H63q-9 0-9 9v28M392 110h44q9 0 9 9v39M392 235h39M125 96V58H82"/><circle cx="106" cy="173" r="3" fill="#fff"/><circle cx="392" cy="110" r="3" fill="#fff"/></g>
+<g transform="translate(54 223)"><rect x="-23" y="-23" width="46" height="46" rx="14" fill="#173e42"/><svg x="-14" y="-14" width="28" height="28" stroke="#b4f9db" stroke-width="1.8" fill="none"><use href="#branch"/></svg></g>
+<g transform="translate(445 178)"><rect x="-22" y="-22" width="44" height="44" rx="13" fill="#e0f7ec" stroke="#58a894"/><path d="m-10 0 7 8 14-16" fill="none" stroke="#007466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="spark"><circle cx="81" cy="58" r="4"/><circle cx="432" cy="235" r="4"/><path d="M363 26q1 16 15 17-14 2-15 17-2-15-16-17 14-1 16-17M91 245q1 11 10 12-9 1-10 12-1-11-10-12 9-1 10-12"/></g>
+<path d="M136 23v12m-6-6h12M357 291v14m-7-7h14" stroke="#399482" stroke-width="2"/>
+</svg>
+</section>
+<section id="workflow">
+<div class="sectionhead"><div><span class="eyebrow">01 / Walkthrough</span><h2>Follow a README</h2></div>
+<div class="tabs" role="group" aria-label="Choose workflow"><button data-mode="sync" aria-pressed="true">Direct sync</button><button data-mode="draft" aria-pressed="false">Draft &amp; PR</button><button data-mode="scan" aria-pressed="false">Scan</button></div></div>
+<div class="card"><div class="canvas">
+<div class="flex spread"><span class="note">Select a step to inspect it. This is an offline simulation.</span><span class="tag" id="impact"></span></div>
+<div id="nodes" class="nodes" role="group" aria-label="Flowchart steps"></div>
+<div class="route" id="route" role="group" aria-label="Choose a scenario"></div>
+</div>
+<div class="detail">
+<div aria-live="polite"><span class="eyebrow" id="phase"></span><h3 id="stepTitle"></h3><p id="stepText"></p></div>
+<div class="stepper"><button class="square" id="prev" aria-label="Previous step"><svg class="icon"><use href="#back"/></svg></button><span id="count"></span><button id="next" class="primary">Next <svg class="icon"><use href="#arrow"/></svg></button></div>
+</div></div>
+</section>
+<section id="setup" class="band">
+<div class="sectionhead"><div><span class="eyebrow">02 / Quick start</span><h2>From terminal to GitHub</h2></div><a href="README.md">Read the Markdown guide ↗</a></div>
+<div class="split">
+<div class="pad card"><ol class="steps">
+<li><strong>Install the project</strong><p>Use Node.js 24 and npm. In the folder with <code>package-lock.json</code>, install the locked dependencies.</p>
+<div class="terminal"><code id="install">npm ci</code><button data-copy="install" aria-label="Copy install command"><svg class="icon"><use href="#copy"/></svg></button></div></li>
+<li><strong>Set up credentials locally</strong><p>Copy <a href=".env.example">.env.example</a> to <code>.env</code> if it doesn’t exist. Set <code>GITHUB_TOKEN</code> to scan. Add <code>GEMINI_API_KEY</code> for generation. Never paste credentials into this guide.</p></li>
+<li><strong>Run a read-only scan</strong><p>Check your public repositories with <code>npm start</code>. For a closer look, choose “Analyze files” in the builder. Inspect the evidence before sending it to Gemini.</p></li>
+</ol></div>
+<div class="card pad"><h3>Command builder</h3><p class="note">Build and copy a command. Nothing runs here.</p>
+<label for="job">What do you want to do?</label>
+<select id="job"><option value="scan">Scan README quality</option><option value="analyze">Analyze files</option><option value="draft">Generate a local draft</option><option value="preview">Read a saved draft</option><option value="publish">Open a pull request</option><option value="sync">Preview README + About</option><option value="readme">Commit README only</option><option value="apply">Apply README + About to GitHub</option><option value="test">Run offline tests</option></select>
+<div id="scopeWrap"><label for="scope">Repository scope</label><select id="scope"><option value="all">All eligible owned repositories</option><option value="single">One public repository</option></select></div>
+<div id="nameWrap" hidden><label for="repo">Owner / repository</label><input id="repo" value="octo/notes-api" spellcheck="false" autocomplete="off"></div>
+<div id="hashWrap" hidden><label for="hash">Review hash printed by preview</label><input id="hash" placeholder="64 hexadecimal characters" spellcheck="false" autocomplete="off"></div>
+<div class="terminal"><code id="command">npm start</code><button data-copy="command" aria-label="Copy command"><svg class="icon"><use href="#copy"/></svg></button></div>
+<p id="effect" aria-live="polite"></p></div></div>
+</section>
+<section id="lab" class="band"><div class="sectionhead"><div><span class="eyebrow">03 / Local playground</span><h2>What counts as a good README?</h2></div></div>
+<div class="lab split"><div><div class="flex spread"><label for="sample">Edit this sample Markdown</label><button id="reset" class="mini">Reset</button></div>
+<textarea id="sample" spellcheck="false" maxlength="20000" aria-describedby="local"># Notes API
+
+A small JavaScript service for organizing notes by topic and creation date.
+
+## Installation
+Run npm ci to install dependencies.</textarea>
+<div class="flex spread"><span id="local" class="note">Runs offline. Text stays in this tab.</span><button id="example" class="mini">Add usage example</button></div>
+</div><div><div class="flex spread"><h3 id="score" class="status" aria-live="polite"></h3><span class="tag" id="grade"></span></div>
+<ul class="checklist" id="checks"></ul><p class="note">The scanner looks for patterns. A README passes with four of five signals. It can still contain broken commands or inaccurate claims.</p></div></div>
+</section>
+<section id="build" class="band"><div class="sectionhead"><div><span class="eyebrow">04 / Architecture</span><h2>What we built</h2></div><span class="note">Open the linked modules to inspect the implementation.</span></div>
+<div class="tiles" id="tiles"></div></section>
+<section id="reference" class="band"><div class="sectionhead"><div><span class="eyebrow">05 / Field guide</span><h2>Configuration &amp; recovery</h2></div><button class="mini" id="expand">Expand all</button></div>
+<div class="card">
+<details open><summary>Which actions can change GitHub?</summary>
+<p>Scan and analyze read GitHub. Draft and sync preview can send source excerpts to Gemini and write local files. Preview reads a saved draft. The publish command creates a branch and a pull request. It never merges the PR.</p>
+<p><strong>Sync with <code>--apply</code> writes directly to the default branch and replaces the About description.</strong> A preview is optional. With <code>--all</code>, this includes every eligible owned repository, even those that passed the scan. An error later in a batch does not undo earlier commits.</p></details>
+<details><summary>What permissions does the GitHub token need?</summary>
+<p>Limit the token to your intended repositories. Start with read access to contents. For a pull request, enable Contents write and Pull requests write. For direct sync, allow Contents write for commits and Administration write for About changes. Protected branches can require a pull request.</p></details>
+<details><summary>How do Gemini credentials, requests and fallback work?</summary>
+<p>Set <code>GEMINI_API_KEY</code> or list credentials in <code>GEMINI_API_KEYS</code> separated by commas. The CLI deduplicates keys and rotates them per attempt. Keys in the same Google project share quotas. The client reacts to errors without a local rate counter.</p>
+<p>The default order is <code>gemini-3.5-flash-lite</code> then <code>gemini-3.1-flash-lite</code>. Set <code>GEMINI_MODEL</code> to prefer another model or <code>GEMINI_MODELS</code> to replace the list. Check access and pricing for every configured project.</p>
+<p>A first pass takes three calls. Revision and review add two. Gemini HTTP 404, 429 or 503 drops that model for this run and retries the current step on the next model. Each fallback adds a request. If no model remains, check your quota and rerun later. Other request errors stop the job.</p></details>
+<details><summary>What data reaches the model?</summary>
+<p>RepoDoc selects up to eight eligible files at most 64 KiB each. The sample can include source excerpts, up to 80 paths, README content, manifest details, possible routes, environment names and workflow filenames. The initial writing task is capped at 28,000 UTF-8 bytes before role instructions, review text and feedback.</p>
+<p>Filename filters and pattern matching reduce exposure but can miss secrets. Only use projects whose evidence you can share. Remote source code is never executed. Static inference can miss dynamic routes, middleware or build steps.</p></details>
+<details><summary>How are existing docs and search terms handled?</summary>
+<p>Handwritten text stays outside <code>&lt;!-- repodoc:start --&gt;</code> and <code>&lt;!-- repodoc:end --&gt;</code>. The first improvement appends a managed section. Later runs replace its contents. Check the original for outdated claims that still need manual editing.</p>
+<p>Sync selects up to six technology terms from detected frameworks, dependencies and the repository language. When terms are available, both generated fields must mention at least one. The verifier checks for irrelevant keywords. There is no guarantee of search placement.</p></details>
+<details><summary>Where are files saved? What if a preview becomes stale?</summary>
+<p>Drafts are versioned in <code>drafts/</code>. Sync exports a complete Markdown copy to <code>drafts/sync/</code> before any GitHub write and prints its path. Local edits stay intact and do not affect sync. The separate <code>.repodoc/sync/</code> cache holds README and About proposals. These folders and <code>.env</code> are Git-ignored.</p>
+<p>For a changed draft, preview again to obtain a review hash tied to its exact text, file, branch, commit and repository. If the branch changed, draft again first. For stale sync proposals, run sync without <code>--apply</code> and inspect the new preview.</p></details>
+<details><summary>What happens if an update fails halfway through?</summary>
+<p>Look in <code>.repodoc/last-sync.json</code> for the latest batch summary and individual error messages. Empty repositories are skipped until a first commit provides files for analysis.</p>
+<p>A repository-specific permission failure is logged and batch sync continues. The final summary lists partial and failed updates. Shared rate limits and authentication errors can stop the run. Use <code>npm run sync -- --all --apply --readme-only</code> to commit READMEs without updating About.</p>
+<p>README and About are separate GitHub requests. If the README commit succeeds but About fails, check administration access and retry sync. A matching commit in the cache lets the CLI resume without a duplicate README edit. If another change has landed, refresh the preview.</p>
+<p>For invalid UTF-8, inspect the original file before converting it. For malformed RepoDoc markers, fix the pair manually. A failed second verification stops generation. Review the evidence with <code>npm run analyze</code> before trying again.</p></details>
+<details><summary>How is the project tested?</summary>
+<p><code>npm test</code> runs the Node test runner. The <a href="app.test.js">client tests</a> cover file reads, key rotation, model fallback and agent decisions. The <a href="pipeline.test.js">pipeline tests</a> cover redaction, scanning, cached drafts, approval checks, mocked GitHub writes and recovery.</p>
+<p>The <a href=".github/workflows/check.yml">GitHub Actions workflow</a> runs tests on pushes and pull requests. A manual run can scan a public target. Tests use mocked HTTP responses and cannot validate live credentials or judge the quality of a real draft.</p></details>
+</div>
+</section>
+</main>
+<footer><div class="wrap flex spread"><span>RepoDoc AI &nbsp; / &nbsp; <a href="package.json">ISC · Hemank-kumar</a></span><div class="flex"><a href="README.md">README.md</a><a href="#top">Back to top ↑</a></div></div></footer>
+<div id="notice" role="status"></div>
+<script>
+
+'use strict';
+const $ = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const icon = id => '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const modes = {
+  sync: ['Preview only','Apply changes','About fails'],
+  draft: ['First pass','Needs revision','Rejected twice'],
+  scan: ['Missing README','Needs work','Adequate','Unreadable']
+};
+function pathFor(mode,scenario) {
+  const source = ['branch','GitHub','Read','Start at a specific commit','RepoDoc reads the default branch, its README and file tree through Octokit. A commit hash keeps the analysis tied to one version of the project.'];
+  if(mode==='scan'){
+    const outcomes = [
+      ['file','Missing','Result','Create a README','GitHub returned 404 or the file contained only whitespace. The report suggests a draft command. It does not create a file.'],
+      ['edit','Improve','Result','Suggest specific improvements','Two or more signals are missing. The report names the gaps, such as usage instructions and code examples.'],
+      ['verify','Adequate','Result','Keep the existing documentation','At least four signals were detected. Draft mode skips an adequate unmanaged README. Direct sync can still propose an update.'],
+      ['search','Review','Result','Inspect the original file','An encoding or file size problem prevented assessment. Check the README for invalid bytes and confirm it is a UTF-8 text file.']
+    ];
+    const path=[
+      ['branch','Repositories','Read','Find eligible repositories','Octokit lists owned public repositories. Forks, archived repositories and account profile repositories are filtered out.'],
+      ['file','README','Read','Fetch and decode the README','The GitHub client reads the default branch and checks that the response decodes to UTF-8 text.']
+    ];
+    if(scenario!==3)path.push(['search','Five checks','Local analysis','Look for five documentation signals','The scanner checks for a title, overview, setup, usage and fenced example. Try these rules below in the local playground.']);
+    return [...path,outcomes[scenario],['terminal','Report','Output','Group findings by action','The terminal shows counts and suggestions. Scanning uses GitHub read access and makes no Gemini calls.']];
+  }
+  const sync = mode==='sync';
+  const path=[source,['search','Analyze','Local analysis','Pick evidence from the codebase',sync?
+    'The analyzer ranks manifests, entry points and routes. Sync also derives terms from the language, frameworks and dependencies for the README and About description.':
+    'The analyzer prioritizes relevant files and recent changes. It extracts snippets, script names, symbols and possible routes, then redacts common secret patterns.'],
+    ['plan','Manager','Gemini · 01','Plan the documentation','The manager returns a structured list of useful sections and gaps in the evidence. All three roles can use the same model in separate requests.'],
+    ['edit','Generator','Gemini · 02','Write from the evidence',sync?
+    'The generator produces Markdown and a short About description. A repository with existing prose gets a managed addition so the handwritten sections stay intact.':
+    'The generator follows the plan and the project writing instructions. It produces a complete README or just the sections that belong between the managed markers.'],
+    ['verify','Verifier','Gemini · 03','Check claims against the evidence',!sync && scenario?
+    'In this example the draft mentions an unsupported command. The verifier returns specific issues for one revision.':
+    'The verifier reviews evidence, claims, links and formatting. In this example it approves the proposal. Local checks also reject malformed output and suspected secrets.']];
+  if(sync){
+    if(scenario===0)path.push(['file','Preview','Local output','Inspect both proposed changes','Sync stores the verified pair under .repodoc/sync/ and prints a preview. Without --apply it leaves GitHub unchanged.']);
+    else path.push(['branch','Commit','GitHub write','Commit the README','After checking that the branch and description are current, the CLI writes a changed README directly to the default branch. There is no pull request.'],
+      scenario===1?['file','About','GitHub write','Update the About description','GitHub receives a separate request for the changed description. An unchanged pair is skipped on the next run.']:
+      ['file','Retry About','Recovery','Resume a partial update','The README commit remains on GitHub. Fix the permission problem and retry. A matching cached commit lets the CLI finish the description separately.']);
+  } else if(scenario===0){
+    path.push(['file','Preview','Local output','Review the saved draft','Inspect the versioned file under drafts/. Preview prints a hash tied to its contents and base revision. Preview again after editing the managed block.'],
+    ['branch','Open PR','GitHub write','Publish a reviewed draft','The publish command checks your review hash and base branch, then creates a commit on a separate branch and opens a pull request. You decide whether to merge.']);
+  } else {
+    path.push(['edit','Revise','Gemini · 04','Correct the unsupported claim','The generator gets its previous draft and the list of issues. The manager does not need to repeat its work.'],
+      ['verify',scenario===1?'Approved':'Stop','Gemini · 05',scenario===1?'Save the revised draft':'Stop after the second rejection',
+      scenario===1?'The verifier accepts the revised Markdown. After local validation the draft is saved for preview and optional publication.':'The verifier still found problems. RepoDoc does not save this candidate. Check the evidence before starting another run.']);
+  }
+  return path;
+}
+let mode='sync', scenario=0, index=0, path=[];
+function selectStep(i){
+  index=i;
+  const item=path[i];
+  all('.node').forEach((node,k)=>node.setAttribute('aria-pressed',k===i));
+  $('phase').textContent=item[2];
+  $('stepTitle').textContent=item[3];
+  $('stepText').textContent=item[4];
+  $('count').textContent=(i+1)+' / '+path.length;
+  $('prev').disabled=i===0;
+  $('next').innerHTML=(i===path.length-1?'Restart':'Next')+icon('arrow');
+}
+function draw(jump=false){
+  path=pathFor(mode,scenario);
+  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('nodes').innerHTML=path.map((item,i)=>'<button class="node" data-i="'+i+'">'+icon(item[0])+item[1]+'</button>').join('<span aria-hidden="true" class="connector"></span>');
+  $('route').innerHTML='<span class="note">Scenario</span>'+modes[mode].map((label,i)=>'<button aria-pressed="'+(i===scenario)+'" data-scenario="'+i+'">'+label+'</button>').join('');
+  const writes=mode==='sync'?scenario!==0:mode==='draft'&&scenario===0;
+  $('impact').classList.toggle('alert',writes);
+  $('impact').textContent=mode==='scan'?'Read only':writes?(mode==='draft'?'PR on publish':'Default branch write'):'No GitHub writes';
+  selectStep(jump?(mode==='scan'?path.length-2:mode==='draft'&&scenario?4:path.length-1):0);
+}
+all('[data-mode]').forEach(button=>button.onclick=()=>{mode=button.dataset.mode;scenario=0;draw()});
+$('nodes').onclick=event=>{const b=event.target.closest('button');if(b)selectStep(Number(b.dataset.i))};
+$('route').onclick=event=>{
+  const b=event.target.closest('button');if(!b)return;
+  scenario=Number(b.dataset.scenario);draw(true);
+  all('[data-scenario]')[scenario].focus({preventScroll:true});
+};
+$('prev').onclick=()=>selectStep(Math.max(0,index-1));
+$('next').onclick=()=>selectStep((index+1)%path.length);
+draw();
+
+const explanations={
+  scan:'Reads GitHub and reports gaps. No Gemini requests or repository changes.',
+  analyze:'Reads files from GitHub and prints sampled evidence locally. No Gemini requests.',
+  draft:'Uses Gemini when needed. Saves a local Markdown draft and leaves GitHub unchanged.',
+  preview:'Reads a local draft and prints the review hash used to open a pull request.',
+  publish:'Writes a branch and opens a pull request. Review the exact draft before publishing.',
+  sync:'Previews a README and About description. Can use Gemini. No GitHub writes.',
+  apply:'Writes directly to GitHub, including the default branch and About description. No pull request or extra prompt.',
+  readme:'Commits READMEs to the default branch and saves local copies in drafts/sync/. Leaves About unchanged.',
+  test:'Runs the Node.js test suite using mocked HTTP responses.'
+};
+function build(){
+  const job=$('job').value;
+  const many=['scan','draft','sync','apply','readme'].includes(job);
+  const batch=many&&$('scope').value==='all';
+  const repo=$('repo').value.trim();
+  const review=$('hash').value.trim();
+  const target=!batch&&job!=='test';
+  $('nameWrap').hidden=!target;
+  $('scopeWrap').hidden=!many;
+  $('hashWrap').hidden=job!=='publish';
+  const invalid=target&&!/^[a-z0-9-]+\/[a-z0-9_.-]+$/i.test(repo);
+  const needsHash=job==='publish'&&!/^[a-f0-9]{64}$/.test(review);
+  const direct=job==='apply'||job==='readme';
+  const sync=direct||job==='sync';
+  let command='npm run '+(sync?'sync':job);
+  if(job==='test')command='npm test';
+  else if(job==='scan')command='npm start'+(batch?'':' -- scan '+repo);
+  else if(sync)command+=' -- '+(batch?'--all':repo)+(direct?' --apply':'')+(job==='readme'?' --readme-only':'');
+  else if(target)command+=' -- '+repo+(job==='publish'?' '+review:'');
+  $('command').textContent=invalid||needsHash?'Complete the fields above':command;
+  document.querySelector('[data-copy="command"]').disabled=invalid||needsHash;
+  $('effect').textContent=invalid?'Use a repository name like octo/notes-api.':needsHash?'Run preview and paste the review hash printed at the end.':(batch&&direct?'All eligible owned repositories. ':'')+explanations[job];
+  $('effect').classList.toggle('warning',direct||job==='publish');
+}
+$('job').onchange=()=>{$('scope').value=$('job').value==='scan'?'all':'single';build()};
+$('scope').onchange=build;
+$('repo').oninput=$('hash').oninput=build;
+build();
+let notice;
+function notify(message){
+  clearTimeout(notice);$('notice').textContent=message;
+  notice=setTimeout(()=>$('notice').textContent='',2600);
+}
+all('[data-copy]').forEach(button=>button.onclick=async()=>{
+  const source=$(button.dataset.copy);
+  try{await navigator.clipboard.writeText(source.textContent);notify('Command copied')}
+  catch{
+    const selection=window.getSelection();
+    selection.selectAllChildren(source);
+    let copied=false;
+    try{copied=document.execCommand('copy')}catch{}
+    notify(copied?'Command copied':'Text selected. Use Ctrl+C or ⌘C to copy.');
+  }
+});
+const checks = {
+    title: /^#\s+\S/m,
+    overview: /^(?![#>!<\x60|])\S.{49,}$/m,
+    setup: /^#+\s+.*(?:install|setup|getting started|quick start|prerequisites)/im,
+    usage: /^#+\s+.*(?:usage|example|running|quick start|getting started)/im,
+    examples: /^(?:\x60{3}|~~~)[^\n]*\n[\s\S]+?^(?:\x60{3}|~~~)/m,
+  };
+const names=['Project title','Overview paragraph','Setup heading','Usage heading','Fenced example'];
+const sample=$('sample'),initial=sample.value;
+function grade(){
+  let score=0;
+  $('checks').innerHTML=Object.values(checks).map((rule,i)=>{
+    const found=rule.test(sample.value);
+    if(found)score++;
+    return '<li>'+names[i]+'<span class="'+(found?'':'absent')+'">'+(found?'✓ Found':'Missing')+'</span></li>';
+  }).join('');
+  $('score').textContent=score+' of 5 checks passed';
+  $('grade').textContent=!sample.value.trim()?'Missing or empty':score>=4?'Adequate':'Needs work';
+  $('grade').classList.toggle('alert',score<4);
+  $('example').disabled=checks.usage.test(sample.value)&&checks.examples.test(sample.value);
+}
+sample.oninput=grade;
+$('example').onclick=()=>{
+  const fence='\x60\x60\x60';
+  sample.value+='\n\n## Usage\n\n'+fence+'sh\nnpm start\n'+fence;
+  sample.scrollTop=sample.scrollHeight;grade();
+};
+$('reset').onclick=()=>{sample.value=initial;grade();sample.scrollTop=0};
+grade();
+const modules=[
+  ['branch','GitHub access','Octokit lists owned repositories, reads fixed commits and handles branch, pull request, file and description updates.','github.js'],
+  ['search','README assessment','A running progress line becomes an action list. Missing, incomplete and unreadable files get different recommendations.','scan.js'],
+  ['layers','Evidence selection','The analyzer ranks files, extracts symbols and framework names, finds possible routes and trims the redacted evidence.','analysis.js'],
+  ['plan','Three agent roles','A manager plans the sections, a generator writes them and a verifier can ask for one correction. The roles may share a model.','orchestrator.js'],
+  ['terminal','Model fallback','One shared pool rotates keys, tracks unavailable models and retries the current step without replaying completed work.','gemini.js'],
+  ['file','Local draft history','File hashes identify changes. Review hashes tie approvals to the exact Markdown and base revision before publishing.','drafts.js'],
+  ['edit','Direct updates','Sync pairs a README with a short description, rechecks the target and records the commit so a partial update can resume.','sync.js'],
+  ['verify','Writing rules','The writing brief requires evidence for technical claims, preserves useful documentation and rules out fabricated benchmarks.','readme-prompt.md'],
+  ['terminal','Command routing','The CLI selects eligible targets and coordinates scan, analysis, drafts, preview, pull requests and direct sync.','cli.js']
+];
+$('tiles').innerHTML=modules.map(([symbol,title,body,file])=>'<article class="card">'+icon(symbol)+'<h3>'+title+'</h3><p>'+body+'</p><a href="src/'+file+'">'+file+' ↗</a></article>').join('');
+const details=all('details');
+const expanded=()=>details.every(d=>d.open);
+details.forEach(d=>d.ontoggle=()=>$('expand').textContent=expanded()?'Collapse all':'Expand all');
+$('expand').onclick=()=>{const open=!expanded();details.forEach(d=>d.open=open)};
+function theme(dark){
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('theme').innerHTML=icon(dark?'sun':'moon');
+  $('theme').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+}
+$('theme').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';theme(dark);try{localStorage.setItem('repodoc-theme',dark?'dark':'light')}catch{}};
+try{theme(localStorage.getItem('repodoc-theme')==='dark')}catch{theme(false)}
+const links=all('nav a');
+function updateNav(){
+  const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=145).at(-1);
+  links.forEach(a=>{a.classList.toggle('active',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('scroll',updateNav,{passive:true});updateNav();
+</script>
+</body>
+</html>
