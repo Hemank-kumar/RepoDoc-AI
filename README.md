@@ -1,16 +1,28 @@
 # RepoDoc AI
 
-A Node.js command-line tool for maintaining READMEs and GitHub About descriptions across public repositories. Scan for documentation gaps, generate a draft from source files with Gemini, then open a pull request or update GitHub directly.
+RepoDoc AI is a Node.js CLI that scans public GitHub repositories for documentation gaps, drafts READMEs with Gemini and updates GitHub About descriptions. Three agent roles plan, write and review each proposal against evidence from the repository.
 
-**[Interactive project guide](guide.html)** · [Quick start](#quick-start) · [Commands](#commands) · [Architecture](#architecture) · [Troubleshooting](#troubleshooting)
+**[Interactive guide](guide.html)** · [Quick start](#quick-start) · [Commands](#commands) · [Configuration](#configuration) · [Architecture](#architecture) · [Troubleshooting](#troubleshooting)
 
 Open `guide.html` locally in a browser to explore the workflows, try the README checks and build commands. The guide works offline. On GitHub, download the file to use its interactive features.
 
+## Choose a workflow
+
+| If you want to… | Start with | What happens |
+| --- | --- | --- |
+| Find projects that need documentation | `npm start` | Get a read-only report grouped by suggested action. |
+| Review changes before publishing | [Draft and pull request](#review-through-a-pull-request) | Edit a local Markdown draft and open a PR for the exact version you reviewed. |
+| Update documentation across repositories | [Direct sync](#direct-sync) | Preview README and About changes or apply them directly. Use `--readme-only` to leave About untouched. |
+
+Handwritten README content stays outside the generated section. You can download or edit the complete Markdown files in `drafts/` and `drafts/sync/`.
+
 ## Quick start
 
-Use Node.js 24 and npm from the project root. Install the dependencies locked in [package-lock.json](package-lock.json).
+Use Git, Node.js 24 and npm. If you already have a local checkout, run just `npm ci` in the project root.
 
 ```sh
+git clone https://github.com/Hemank-kumar/RepoDoc-AI.git
+cd RepoDoc-AI
 npm ci
 ```
 
@@ -61,7 +73,6 @@ Replace `octo/notes-api` with the exact GitHub owner and repository name. Comman
 | Preview README and About | `npm run sync -- octo/notes-api` | On cache miss | None |
 | Commit only the README | `npm run sync -- octo/notes-api --apply --readme-only` | On cache miss | Default branch only |
 | Apply both updates | `npm run sync -- octo/notes-api --apply` | On cache miss | Default branch and About |
-| Run offline checks | `npm test` | No | None |
 
 ### Review through a pull request
 
@@ -149,6 +160,7 @@ flowchart TD
 | [Entry point](src/index.js) and [CLI](src/cli.js) | Parse commands, select targets, dispatch work and handle errors |
 | [GitHub](src/github.js) | Use Octokit for pagination, file reads, snapshots, commits, metadata and pull requests |
 | [Scanner](src/scan.js) | Display progress and group results by action |
+| [Terminal theme](src/terminal.js) | Format status labels and summaries for interactive terminals and plain logs |
 | [Analyzer](src/analysis.js) | Rank files, detect frameworks and route candidates, redact values and bound the prompt |
 | [Writing instructions](src/readme-prompt.md) | Define evidence, formatting and preservation rules |
 | [Orchestrator](src/orchestrator.js) | Coordinate the manager, generator, verifier and one possible revision |
@@ -187,15 +199,9 @@ The default order is `gemini-3.5-flash-lite` then `gemini-3.1-flash-lite`. On a 
 | Models exhausted | Check model availability and project quota. Wait for capacity or configure an available model, then rerun. |
 | Verifier rejects twice | Inspect `analyze` output for missing evidence. No rejected candidate is saved. |
 
-## Testing and automation
+## Automated checks
 
-```sh
-npm test
-```
-
-[Unit tests](app.test.js) and [pipeline tests](pipeline.test.js) use Node's test runner and mocked HTTP responses. They cover GitHub reads, redaction, agent decisions, model fallback, progress reports, stale approvals, publishing and partial sync recovery. They cannot confirm live access, billing or generated content quality.
-
-[GitHub Actions](.github/workflows/check.yml) runs tests on pushes and pull requests. A manual run can also scan a public target. The workflow does not call Gemini or publish updates.
+[GitHub Actions](.github/workflows/check.yml) installs the locked dependencies, checks the entry point for syntax errors and loads the CLI modules on pushes and pull requests. A manual run can also scan a public repository. These checks don't call Gemini or publish updates.
 
 ## License and credits
 

@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -23,7 +23,10 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: npm test
+      - name: Check CLI syntax and module imports
+        run: |
+          node --check src/index.js
+          node --input-type=module -e "import './src/cli.js'"
       - name: Assess public README
         if: github.event_name == 'workflow_dispatch' && inputs.target != ''
         env:

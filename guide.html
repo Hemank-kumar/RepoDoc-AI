@@ -114,7 +114,7 @@ section:not(.hero){padding:30px 0 42px}.sectionhead{margin-bottom:22px;align-ite
 </ol></div>
 <div class="card pad"><h3>Command builder</h3><p class="note">Build and copy a command. Nothing runs here.</p>
 <label for="job">What do you want to do?</label>
-<select id="job"><option value="scan">Scan README quality</option><option value="analyze">Analyze files</option><option value="draft">Generate a local draft</option><option value="preview">Read a saved draft</option><option value="publish">Open a pull request</option><option value="sync">Preview README + About</option><option value="readme">Commit README only</option><option value="apply">Apply README + About to GitHub</option><option value="test">Run offline tests</option></select>
+<select id="job"><option value="scan">Scan README quality</option><option value="analyze">Analyze files</option><option value="draft">Generate a local draft</option><option value="preview">Read a saved draft</option><option value="publish">Open a pull request</option><option value="sync">Preview README + About</option><option value="readme">Commit README only</option><option value="apply">Apply README + About to GitHub</option><option value="check">Check the CLI entry point</option></select>
 <div id="scopeWrap"><label for="scope">Repository scope</label><select id="scope"><option value="all">All eligible owned repositories</option><option value="single">One public repository</option></select></div>
 <div id="nameWrap" hidden><label for="repo">Owner / repository</label><input id="repo" value="octo/notes-api" spellcheck="false" autocomplete="off"></div>
 <div id="hashWrap" hidden><label for="hash">Review hash printed by preview</label><input id="hash" placeholder="64 hexadecimal characters" spellcheck="false" autocomplete="off"></div>
@@ -160,9 +160,8 @@ Run npm ci to install dependencies.</textarea>
 <p>A repository-specific permission failure is logged and batch sync continues. The final summary lists partial and failed updates. Shared rate limits and authentication errors can stop the run. Use <code>npm run sync -- --all --apply --readme-only</code> to commit READMEs without updating About.</p>
 <p>README and About are separate GitHub requests. If the README commit succeeds but About fails, check administration access and retry sync. A matching commit in the cache lets the CLI resume without a duplicate README edit. If another change has landed, refresh the preview.</p>
 <p>For invalid UTF-8, inspect the original file before converting it. For malformed RepoDoc markers, fix the pair manually. A failed second verification stops generation. Review the evidence with <code>npm run analyze</code> before trying again.</p></details>
-<details><summary>How is the project tested?</summary>
-<p><code>npm test</code> runs the Node test runner. The <a href="app.test.js">client tests</a> cover file reads, key rotation, model fallback and agent decisions. The <a href="pipeline.test.js">pipeline tests</a> cover redaction, scanning, cached drafts, approval checks, mocked GitHub writes and recovery.</p>
-<p>The <a href=".github/workflows/check.yml">GitHub Actions workflow</a> runs tests on pushes and pull requests. A manual run can scan a public target. Tests use mocked HTTP responses and cannot validate live credentials or judge the quality of a real draft.</p></details>
+<details><summary>What does GitHub Actions check?</summary>
+<p>The <a href=".github/workflows/check.yml">workflow</a> installs locked dependencies, checks the entry point for syntax errors and loads the CLI modules on pushes and pull requests. A manual run can scan a public repository. These checks do not call Gemini or publish changes.</p></details>
 </div>
 </section>
 </main>
@@ -263,7 +262,7 @@ const explanations={
   sync:'Previews a README and About description. Can use Gemini. No GitHub writes.',
   apply:'Writes directly to GitHub, including the default branch and About description. No pull request or extra prompt.',
   readme:'Commits READMEs to the default branch and saves local copies in drafts/sync/. Leaves About unchanged.',
-  test:'Runs the Node.js test suite using mocked HTTP responses.'
+  check:'Checks the syntax of the CLI entry point locally.'
 };
 function build(){
   const job=$('job').value;
@@ -271,7 +270,7 @@ function build(){
   const batch=many&&$('scope').value==='all';
   const repo=$('repo').value.trim();
   const review=$('hash').value.trim();
-  const target=!batch&&job!=='test';
+  const target=!batch&&job!=='check';
   $('nameWrap').hidden=!target;
   $('scopeWrap').hidden=!many;
   $('hashWrap').hidden=job!=='publish';
@@ -280,7 +279,7 @@ function build(){
   const direct=job==='apply'||job==='readme';
   const sync=direct||job==='sync';
   let command='npm run '+(sync?'sync':job);
-  if(job==='test')command='npm test';
+  if(job==='check')command='node --check src/index.js';
   else if(job==='scan')command='npm start'+(batch?'':' -- scan '+repo);
   else if(sync)command+=' -- '+(batch?'--all':repo)+(direct?' --apply':'')+(job==='readme'?' --readme-only':'');
   else if(target)command+=' -- '+repo+(job==='publish'?' '+review:'');

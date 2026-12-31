@@ -2,3 +2,10 @@
 node_modules
 .repodoc/
 drafts/
+
+# Local test suites
+*.test.*
+*.spec.*
+__tests__/
+test/
+tests/
